@@ -92,7 +92,8 @@ def build(listing, r, height=None, report_url=None):
     story.append(_p(_("Summary"), s["h2"]))
     rows = []
     for key, name in (("age", "AGE"), ("specs", "SPECS"), ("size", "SIZE"), ("value", "VALUE")):
-        v = r[key]
+        # The age tab's verdict when the year we go by isn't the ad's (check 294), so the PDF doesn't say OK either.
+        v = r["age_tab"] if key == "age" and (r.get("age_tab") or {}).get("mismatch") else r[key]
         color = STATUS.get(v.get("status"), INK)
         rows.append([_p(_(name), s["cell"], MUTED), _p(v["headline"], s["cell"], color), _p(v["detail"], s["cell"])])
     story.append(_table(rows, [28 * mm, 42 * mm, width - 70 * mm], header=False))
@@ -115,7 +116,8 @@ def build(listing, r, height=None, report_url=None):
         story += [Spacer(1, 4), t]
 
     story.append(_p(_("Age check"), s["h2"]))
-    story.append(_p(f"{r['age']['headline']}: {r['age']['detail']}", s["body"]))
+    age = r["age_tab"] if (r.get("age_tab") or {}).get("mismatch") else r["age"]
+    story.append(_p(f"{age['headline']}: {age['detail']}", s["body"]))
 
     story.append(_p(r["specs"].get("title") or _("Spec comparison"), s["h2"]))
     original = (_("ORIGINAL ({year}, closest to {wanted})", year=r["spec_year"], wanted=r["spec_stand_in"])

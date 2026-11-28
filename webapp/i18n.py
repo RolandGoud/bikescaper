@@ -839,6 +839,10 @@ NL = {
     "The bike is probably an earlier generation than {name}, whose new price we don't have; an older generation is usually worth less.":
         "De fiets is waarschijnlijk een eerdere generatie dan de {name}, waarvan we de nieuwprijs niet hebben; een oudere generatie is meestal minder waard.",
     "Model year {year}, bought in {claimed}": "Modeljaar {year}, gekocht in {claimed}",
+    "The ad says {ad}, we go by {year}": "De advertentie zegt {ad}, wij gaan uit van {year}",
+    "The ad says {ad}, but this bike is a {year} model by our match: ask the seller which year it is.":
+        "De advertentie zegt {ad}, maar volgens onze match is dit een {year}-model: vraag de verkoper welk jaar het is.",
+    "{year}, not {ad}": "{year}, niet {ad}",
     "Launch years of each generation entered by hand; our spec sheets fill in the rest.":
         "Introductiejaren per generatie met de hand ingevoerd; onze specificaties vullen de rest aan.",
     "We go by {year} for the price and the specs.": "We gaan uit van {year} voor de prijs en de specificaties.",
