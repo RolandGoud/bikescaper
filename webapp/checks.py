@@ -2841,6 +2841,21 @@ def age_summary(age, estimate, resolved=None):
     return tab
 
 
+def flag_year_mismatch(tab, ad_year, resolved):
+    """Check 294: the ad says 2023, the model year we go by (set by hand, the purchase year's model year, the
+    colour's) is 2022. The age tab then can't say OK: it warns and names both years. An ad without a year, or one
+    whose year we go by, keeps the tab as it is; so does a tab that already says not OK."""
+    year = (resolved or {}).get("year")
+    if not ad_year or not year or int(year) == int(ad_year) or tab["status"] == BAD:
+        return tab
+    headline = (tab["headline"] if (resolved or {}).get("how") == "purchase"
+                else Msg("The ad says {ad}, we go by {year}", ad=ad_year, year=year))
+    detail = join(Msg("The ad says {ad}, but this bike is a {year} model by our match: ask the seller which "
+                      "year it is.", ad=ad_year, year=year), tab.get("detail"))
+    return dict(tab, status=WARN, headline=headline, detail=detail, mismatch=True,
+                tab_headline=Msg("{year}, not {ad}", year=year, ad=ad_year))
+
+
 def _age_summary(age, estimate, resolved=None):
     # The tab's OK / watch out / not OK pill gives the verdict, so a check that adds up shows its year.
     adds_up = Msg("Model year {year}", year=age["year"]) if age["status"] == OK and age.get("year") else None
@@ -3824,6 +3839,8 @@ def run_check(models, listing, today=None):
         # We looked up the year ourselves: that leads the tab, whatever the ad's clues said.
         report["age_tab"] = {"status": OK, "headline": Msg("Model year {year}", year=claims["year"]),
                              "tab_headline": str(claims["year"]), "detail": Msg("We checked this year by hand.")}
+    report["age_tab"] = flag_year_mismatch(report["age_tab"], ad_year, report["year"])
+    report["year_mismatch"] = report["age_tab"].get("mismatch", False)
     if report["year"]["how"] == "older" and report["match"] and (report["match"].get("shifting") or {}).get("same") is False:
         # A generation older than any we know may well shift otherwise than today's: that's no mismatch.
         report["match"] = dict(report["match"], shifting=None)

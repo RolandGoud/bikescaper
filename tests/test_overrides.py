@@ -322,3 +322,23 @@ def test_the_model_year_tile_shows_one_matched_year_not_a_range(tmp_path, monkey
     tile = client.get(url + "?lang=en").get_data(as_text=True).split('class="match-strip')[1]
     tile = tile.split("MODEL YEAR")[1].split("</small>")[0]
     assert "2019</b>" in tile and "–" not in tile.split("</b>")[0]
+
+
+def test_a_year_set_by_hand_that_isnt_the_ads_is_no_ok(tmp_path, monkeypatch):
+    # Check 294: the ad says 2023, the year set by hand is 2022. The age tab and the match's year warn, naming both.
+    app, client, url, check_id = setup(tmp_path, monkeypatch)
+    login(client)
+    client.post(f"/check/{check_id}/override", data={"field": "year", "value": "2021"})
+    conn = db.connect(app.config["DB_PATH"])
+    row = conn.execute("SELECT * FROM checks WHERE id = ?", (check_id,)).fetchone()
+    report = checks.run_check(db.all_models(conn), dict(row, overrides=json.loads(row["overrides"])))
+    assert report["ad_year"] == 2022 and report["year"]["year"] == 2021 and report["year_mismatch"]
+    tab = report["age_tab"]
+    assert tab["status"] == checks.WARN and str(tab["tab_headline"]) == "2021, niet 2022"
+    page = client.get(url + "?lang=en").data.decode()
+    assert "2021, not 2022" in page and "The ad says 2022, we go by 2021" in page
+    assert 'class="ms-check ms-fact warn"' in page
+    # The ad's own year back: OK again.
+    client.post(f"/check/{check_id}/override", data={"field": "year", "value": "2022"})
+    page = client.get(url + "?lang=en").data.decode()
+    assert "2022, not" not in page and 'class="ms-check ms-fact ok"' in page

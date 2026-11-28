@@ -2390,3 +2390,19 @@ def test_model_page_lights_up_the_sizes_for_your_height(tmp_path):
     assert "Bij 178 cm:" in page and "size-fit.js" in page
     # A height no size fits says so.
     assert "Geen maat past bij 125 cm." in client.get("/models/trek-domane-al-2-gen-4?lang=nl&height=125").get_data(as_text=True)
+
+
+def test_a_year_we_go_by_that_isnt_the_ads_is_no_ok():
+    tab = {"status": checks.OK, "headline": checks.Msg("Model year {year}", year=2022), "detail": checks.Msg("x"),
+           "tab_headline": "2022"}
+    flagged = checks.flag_year_mismatch(tab, 2023, {"year": 2022, "how": "ad"})
+    assert flagged["status"] == checks.WARN and flagged["mismatch"]
+    assert en(flagged["tab_headline"]) == "2022, not 2023" and en(flagged["headline"]) == "The ad says 2023, we go by 2022"
+    # A purchase year keeps its "bought in" headline, but no longer says OK.
+    bought = dict(tab, headline=checks.Msg("Model year {year}, bought in {claimed}", year=2022, claimed=2023))
+    assert en(checks.flag_year_mismatch(bought, 2023, {"year": 2022, "how": "purchase"})["headline"]).endswith("bought in 2023")
+    # No year in the ad, the ad's year, or already not OK: as it was.
+    assert checks.flag_year_mismatch(tab, None, {"year": 2022, "how": "estimate"}) is tab
+    assert checks.flag_year_mismatch(tab, 2022, {"year": 2022, "how": "ad"}) is tab
+    bad = dict(tab, status=checks.BAD)
+    assert checks.flag_year_mismatch(bad, 2023, {"year": 2022, "how": "ad"}) is bad

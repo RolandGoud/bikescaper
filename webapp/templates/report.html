@@ -192,6 +192,8 @@
   {% set shown_colour = r.colour_set or r.colour_typed or colour %}
   {% set yr = ad_year %}{% set ag = r.age %}
   {% set ys = 'warn' if not yr else ag.status if ag.status in ('ok', 'warn', 'bad') else 'unknown' %}
+  {# The year we go by isn't the ad's (check 294): never green. #}
+  {% if r.year_mismatch and ys != 'bad' %}{% set ys = 'warn' %}{% endif %}
   {% set sc = {'ok': 'var(--ok)', 'warn': 'var(--warn)', 'bad': 'var(--bad)', 'unknown': 'var(--unknown)'} %}
   {# The facts' colours on the card, so the rail before each can blend into it. #}
   <section class="match-strip{{ ' no-checks' if not (mt and not r.chosen_by_you) }}{{ ' has-photo' if r.model.image }}" style="--cy: {{ sc[ys] }}; --cc: {{ sc['ok' if shown_colour else 'unknown'] }}; --cg: {{ sc['ok' if c.groupset else 'unknown'] }}">
@@ -476,7 +478,7 @@
     </div>
     {% endif %}
     {# Without a year in the ad, the same "probably" line as the tab, not "year not stated". #}
-    {% set age_line = r.age_tab if r.age_tab and not r.claims.year and r.year else r.age %}
+    {% set age_line = r.age_tab if r.age_tab and (r.age_tab.mismatch or not r.claims.year and r.year) else r.age %}
     <p><span class="{{ age_line.status }}" style="font-weight: 700">{{ age_line.headline }}:</span> {{ age_line.detail }}</p>
     {% if r.receipt %}{% set rc = r.receipt %}{% set why = rc.why['nl' if lang == 'nl' else 'en'] %}
     <p class="receipt-line"><span class="photo-read" tabindex="0" data-tip="{{ why }}"><strong>{{ _('Receipt in the photos') }}{% if rc.photos %} ({{ _('photo') }} {{ rc.photos|join(', ') }}){% endif %}:</strong>
