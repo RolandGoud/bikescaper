@@ -45,6 +45,8 @@ SOURCES = {
     "endurace-cf7": "https://www.canyon.com/dw/image/v2/BCML_PRD/on/demandware.static/-/Sites-canyon-master/default/"
                     "dw0b5911b4/images/full/2026_FULL_/2026/2026_FULL_endurace_cf-7_4274_R076_P09.jpg"
                     "?sw=3000&sfrm=png&q=90&bgcolor=FFFFFF",
+    "tarmac-sl9": "https://resources.specialized.com/image/94927-50_TARMAC-SL9-COMP-AXS-VIVRED-WHT_HERO-SQUARE"
+                  "?q=90&w=3000&fm=jpg&bg=ffffff",
 }
 CREDITS = {
     "lock": {"author": "Jorge Franganillo", "license": "CC BY 4.0",
@@ -53,7 +55,7 @@ CREDITS = {
              "url": "https://commons.wikimedia.org/wiki/File:Bike_on_a_snowy_street_in_Quebec_City_at_night.jpg"},
 }
 BRAND = {"trek-domane-slr9": "Trek", "trek-domane-sl6": "Trek", "topstone-c2": "Cannondale",
-         "endurace-cf7": "Canyon"}  # else Giant
+         "endurace-cf7": "Canyon", "tarmac-sl9": "Specialized"}  # else Giant
 
 WARM, COOL, MINT, AMBER, ICE = (255, 226, 186), (190, 214, 255), (170, 255, 214), (255, 178, 104), (200, 225, 255)
 
@@ -503,6 +505,15 @@ HEROES = {
     "storing-your-bike-over-winter": dict(key="unsplash:Lw_dIP6tDnQ", cx=0.55, cy=0.5, width=0.95, light=(1100, -300),
                                           target=(950, 450), focus=(950, 450), base=0.5, gain=0.75, colour=ICE,
                                           tint=(0.92, 0.97, 1.06), sat=0.75),
+    "gravel-or-road": dict(key="unsplash:sw9Vozf6j_4", cx=0.5, cy=0.5, width=0.95, light=(1200, -280),
+                           target=(800, 480), focus=(800, 480), base=0.5, gain=0.8, colour=WARM, sat=0.85),
+    "rim-or-disc-brakes": dict(key="unsplash:FGWywns8Zas", cx=0.5, cy=0.5, width=0.95, light=(1200, -280),
+                               target=(1000, 420), focus=(1000, 420), base=0.5, gain=0.8, colour=COOL, gamma=1.2),
+    "smart-trainer": dict(key="unsplash:kfbAgFAtWTI", cx=0.45, cy=0.55, width=0.95, light=(500, -280),
+                          target=(560, 480), focus=(560, 480), base=0.45, gain=0.8, gamma=1.4, colour=ICE,
+                          tint=(0.92, 0.97, 1.06)),
+    "specialized-tarmac": dict(key="unsplash:VfUN94cUy4o", cx=0.5, cy=0.5, width=0.95, light=(1200, -300),
+                               target=(800, 550), focus=(800, 550), base=0.55, gain=0.75, colour=WARM),
     "canyon-endurace": dict(key="unsplash:zVSNpsmKJgw", cx=0.5, cy=0.5, width=0.95, light=(1200, -300),
                             target=(900, 500), focus=(900, 500), base=0.55, gain=0.75, colour=AMBER),
 }
@@ -522,6 +533,9 @@ MODELS = {
     "canyon-endurace": dict(key="endurace-cf7", word="ENDURACE", brand_logo="canyon.svg", size=230, tag="ENDURANCE",
                             scene=("unsplash:zVSNpsmKJgw", 0.5, 0.5, 0.95), ink=(255, 120, 90),
                             accent=(255, 214, 120)),
+    "specialized-tarmac": dict(key="tarmac-sl9", word="TARMAC", brand_logo="specialized.svg", size=300, tag="RACE",
+                               scene=("unsplash:VfUN94cUy4o", 0.5, 0.5, 0.95), ink=(255, 70, 70),
+                               accent=(255, 214, 120)),
 }
 
 
