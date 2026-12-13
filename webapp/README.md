@@ -39,7 +39,9 @@ folder has to be on the NAS (Project > Create pointed at that folder, or
 
 The catalogue is loaded on first start; later starts only re-pick the model photos. Saved checks live in the `bikecompare-data` volume, so
 they survive restarts and rebuilds. To reload the catalogue after new scrapes:
-`docker compose exec bikecompare python -m webapp.seed`. To change the port, edit `8280` in
+`docker compose exec bikecompare python -m webapp.seed`. To make every stored check report run again (the same as "Run every check again" on /admin):
+`sudo docker exec bikecompare python -m webapp.stored_checks`. Over SSH on the NAS, run these through
+`docker` like this: the NAS itself has no `python`, only the container does. To change the port, edit `8280` in
 `docker-compose.yml`. The image is about 500 MB because it includes the bike photos.
 
 ## What's in it

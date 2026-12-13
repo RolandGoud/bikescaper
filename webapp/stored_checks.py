@@ -13,6 +13,10 @@ works those out before a page lists checks, and delete_old then deletes the chec
 
     python -m webapp.stored_checks           # forget every stored report; each runs again when next shown
 
+On the NAS the code only exists inside the container, so run it there over SSH:
+
+    sudo docker exec bikecompare python -m webapp.stored_checks
+
 Catalogue models are kept by their slug, not copied into the stored report, so a report shows the
 catalogue as it is now and survives a reload of the models table (which hands out new ids).
 """
