@@ -1,6 +1,7 @@
 """Spec sheets of earlier model years from the brands' own sites, as the Wayback Machine kept them, for the brands
-that no shop of ours covers: Canyon and Factor (sold only direct), and Specialized and Bianchi for the years and
-models Rutland Cycling and Sigma Sports (brand_scrapers/uk.py) don't have.
+that no shop of ours covers: Canyon and Factor (sold only direct), and Specialized, Bianchi and Cannondale for the
+years and models Rutland Cycling and Sigma Sports (brand_scrapers/uk.py) don't have. Cannondale's pages are collected
+by brand_scrapers/cannondale_archive.py.
 
 The archive refuses our cloud machines, so the pages are read on a PC and saved as data/years/brandsites/raw.json
 ({"checked_on", "source", "models": {brand: {the site's name: {year: {archived_url, original_url, wayback_timestamp,
@@ -25,7 +26,7 @@ from datetime import datetime
 from . import mantel, uk
 from .common import ROOT, _LABEL_TO_KEY, clean, first_of_each, normalize_specs
 
-SOURCE = "The brands' own sites (canyon.com, specialized.com, bianchi.com, factorbikes.com), copies in the Wayback Machine"
+SOURCE = "The brands' own sites (canyon.com, specialized.com, bianchi.com, factorbikes.com, cannondale.com), copies in the Wayback Machine"
 RAW = os.path.join(ROOT, "data", "years", "brandsites", "raw.json")
 GALLERY_MAX = 8  # photos per sheet besides the main one
 
@@ -44,6 +45,9 @@ LABELS = {
     "seat post": "seatpost",
     # Specialized
     "front tire": "front tyre", "chainrings": "kettingblad", "tandwielen": "cassette", "voorrem": "rem",
+    # Cannondale (its "Grips" on a drop-bar bike are the bar tape)
+    "rear cogs": "cassette", "grips": "bar tape", "grips/bar tape": "bar tape", "handlebar tape": "bar tape",
+    "brake rotors": "rotors", "rotor": "rotors",
 }
 NOT_THERE = uk.NOT_THERE
 
