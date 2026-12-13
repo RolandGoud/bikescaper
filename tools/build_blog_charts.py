@@ -397,6 +397,101 @@ def condition_values(lang, new=2499, age=2):
     write("condition-values", lang, svg(h, b, "Staat en prijs" if lang == "nl" else "Condition and price"))
 
 
+# 13. Same groupset, road and gravel: median new price (gravel-or-road)
+GRAVEL_ROAD = [("Shimano CUES", 1299, 1620), ("Shimano 105 / GRX", 2599, 2600), ("SRAM Rival AXS", 4950, 5499),
+               ("Shimano Ultegra Di2 / GRX Di2", 6500, 5799), ("SRAM Force AXS", 7499, 6999),
+               ("SRAM Red AXS", 12499, 10499)]
+
+
+def gravel_road(lang):
+    x0, x1, top, row = 260, W - 70, 44, 34
+    scale = lambda v: x0 + (x1 - x0) * v / 13000
+    h = top + row * len(GRAVEL_ROAD) + 64
+    b = [t(16, 18, "Mediane nieuwprijs per groep: racefiets en gravel" if lang == "nl"
+           else "Median new price per groupset: road and gravel", "cap")]
+    b += axis(x0, x1, top - 14, h - 58, 12500, 2500, lang, scale)
+    for i, (label, road, gravel) in enumerate(GRAVEL_ROAD):
+        y = top + i * row + 6
+        b.append(name_(x0 - 12, y, label, x0 - 16, brand_height=10, series_height=10))
+        b.append(f'<line x1="{scale(road):.1f}" y1="{y}" x2="{scale(gravel):.1f}" y2="{y}" class="stem"/>')
+        b.append(f'<circle cx="{scale(road):.1f}" cy="{y}" r="7" class="frame slr"/>')
+        b.append(f'<circle cx="{scale(gravel):.1f}" cy="{y}" r="7" class="frame sl"/>')
+        diff = gravel - road
+        b.append(t(scale(max(road, gravel)) + 14, y + 4, ("+" if diff >= 0 else "−") + eur(abs(diff), lang), "val"))
+    ly = h - 12
+    for k, (f, label) in enumerate([("slr", "racefiets" if lang == "nl" else "road"), ("sl", "gravel")]):
+        lx = x0 + k * 160
+        b.append(f'<circle cx="{lx}" cy="{ly - 4}" r="6" class="frame {f}"/>')
+        b.append(t(lx + 12, ly, label, "tick"))
+    write("gravel-road", lang, svg(h, b, "Gravel of racefiets" if lang == "nl" else "Gravel or road"))
+
+
+# 14. Share of road bikes with rim brakes per model year, from the spec sheets (rim-or-disc-brakes)
+RIM_SHARE = [(2018, 49, 138), (2019, 49, 273), (2020, 12, 283), (2021, 19, 291), (2022, 13, 202), (2023, 2, 118),
+             (2024, 2, 126), (2025, 1, 132)]
+
+
+def rim_share(lang):
+    x0, x1, top, base = 60, W - 20, 40, 230
+    h = base + 40
+    step = (x1 - x0) / len(RIM_SHARE)
+    scale = lambda v: base - (base - top) * v / 40
+    b = [t(16, 18, "Racefietsen met velgremmen, per modeljaar" if lang == "nl" else "Road bikes with rim brakes, per model year", "cap")]
+    for v in (0, 10, 20, 30, 40):
+        b.append(f'<line x1="{x0}" y1="{scale(v):.1f}" x2="{x1}" y2="{scale(v):.1f}" class="grid"/>')
+        b.append(t(x0 - 8, scale(v) + 4, f"{v}%", "tick", "end"))
+    for i, (year, rim, total) in enumerate(RIM_SHARE):
+        share = 100 * rim / total
+        x = x0 + i * step + step * 0.2
+        b.append(f'<rect x="{x:.1f}" y="{scale(share):.1f}" width="{step * 0.6:.1f}" height="{base - scale(share):.1f}" rx="3" class="band-bar"/>')
+        b.append(t(x + step * 0.3, scale(share) - 6, f"{share:.0f}%", "val", "middle"))
+        b.append(t(x + step * 0.3, base + 20, str(year), "tick", "middle"))
+    write("rim-share", lang, svg(h, b, "Velgremmen" if lang == "nl" else "Rim brakes"))
+
+
+# 15. The Tarmac today: new price per build (specialized-tarmac)
+TARMAC = [("SL7 Sport · 105", 3299, "al"), ("SL9 Comp · 105 Di2", 4499, "al"), ("SL9 Comp · Rival AXS", 4499, "al"),
+          ("SL9 Expert · Ultegra Di2", 6999, "sl"), ("SL9 Expert · Force AXS", 6999, "sl"),
+          ("SL9 S-Level · Dura-Ace Di2", 10499, "slr"), ("S-Works SL9 · Dura-Ace Di2", 13999, "slr")]
+
+
+def tarmac_lineup(lang):
+    x0, x1, top, row = 230, W - 90, 40, 26
+    scale = lambda v: x0 + (x1 - x0) * v / 15000
+    h = top + row * len(TARMAC) + 70
+    b = [t(16, 18, "Specialized Tarmac nu: nieuwprijs per uitvoering" if lang == "nl" else "Specialized Tarmac today: new price per build", "cap")]
+    b += axis(x0, x1, top - 10, h - 64, 15000, 5000, lang, scale)
+    for i, (name, p, frame) in enumerate(TARMAC):
+        y = top + i * row + 8
+        b.append(name_(x0 - 12, y, "Tarmac " + name, x0 - 16, brand_height=10, series_height=10))
+        b.append(f'<line x1="{x0}" y1="{y}" x2="{scale(p):.1f}" y2="{y}" class="stem"/>')
+        b.append(f'<circle cx="{scale(p):.1f}" cy="{y}" r="7" class="frame {frame}"/>')
+        b.append(t(scale(p) + 12, y + 4, eur(p, lang), "val"))
+    ly = h - 12
+    for k, (f, label) in enumerate([("al", "Sport / Comp"), ("sl", "Expert"), ("slr", "S-Level / S-Works")]):
+        lx = x0 + k * 160
+        b.append(f'<circle cx="{lx}" cy="{ly - 4}" r="6" class="frame {f}"/>')
+        b.append(t(lx + 12, ly, label, "tick"))
+    write("tarmac-lineup", lang, svg(h, b, "Specialized Tarmac"))
+
+
+# 16. The freehub the current road and gravel bikes need on a trainer (smart-trainer)
+FREEHUBS = [("Shimano HG 11-speed", 485), ("SRAM XDR", 241), ("Campagnolo / N3W", 18)]
+
+
+def trainer_freehubs(lang):
+    x0, x1, top, row = 200, W - 80, 44, 34
+    scale = lambda v: x0 + (x1 - x0) * v / 500
+    h = top + row * len(FREEHUBS) + 20
+    b = [t(16, 18, "Huidige race- en gravelfietsen per freehub" if lang == "nl" else "Current road and gravel bikes per freehub", "cap")]
+    for i, (label, n) in enumerate(FREEHUBS):
+        y = top + i * row
+        b.append(t(x0 - 12, y + 14, label, "lbl", "end"))
+        b.append(f'<rect x="{x0}" y="{y + 2}" width="{scale(n) - x0:.1f}" height="17" rx="3" class="band-bar"/>')
+        b.append(t(scale(n) + 8, y + 15, f"{n}", "val"))
+    write("trainer-freehubs", lang, svg(h, b, "Freehubs"))
+
+
 def build(lang):
     nl = lang == "nl"
     brand_prices(lang)
@@ -437,6 +532,14 @@ def build(lang):
         ("CF 8", [(2020, 1999), (2021, 1999)])],
         "Endurace: nieuwprijs per modeljaar" if nl else "Endurace: new price per model year")
     condition_values(lang)
+    gravel_road(lang)
+    rim_share(lang)
+    tarmac_lineup(lang)
+    years_chart("tarmac-years", lang, [
+        ("SL7 Comp 105 Di2", [(2023, 4800), (2024, 4400), (2025, 3499)]),
+        ("SL8 Expert Rival AXS", [(2024, 6500), (2025, 5499)])],
+        "Tarmac: nieuwprijs per modeljaar" if nl else "Tarmac: new price per model year")
+    trainer_freehubs(lang)
 
 
 if __name__ == "__main__":

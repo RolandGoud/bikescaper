@@ -74,6 +74,18 @@
    "url": "https://unsplash.com/photos/cyclist-in-silhouette-on-mountain-road-ZZay7O20jgc?utm_source=bikecheck&utm_medium=referral"
   }
  },
+ "gravel-or-road": {
+  "focus": [
+   50,
+   53
+  ],
+  "source": "unsplash:sw9Vozf6j_4",
+  "credit": {
+   "author": "Dmitrii Vaccinium",
+   "license": "Unsplash License",
+   "url": "https://unsplash.com/photos/black-road-bike-against-wooden-wall-sw9Vozf6j_4?utm_source=bikecheck&utm_medium=referral"
+  }
+ },
  "groupset-new-prices": {
   "focus": [
    39,
@@ -122,6 +134,18 @@
    "url": "https://unsplash.com/photos/a-close-up-of-the-handle-bars-on-a-bike-9phJzNSAEW4?utm_source=bikecheck&utm_medium=referral"
   }
  },
+ "rim-or-disc-brakes": {
+  "focus": [
+   62,
+   47
+  ],
+  "source": "unsplash:FGWywns8Zas",
+  "credit": {
+   "author": "Rafa\u0142 Karo\u0144",
+   "license": "Unsplash License",
+   "url": "https://unsplash.com/photos/a-close-up-view-of-a-bikes-brake-FGWywns8Zas?utm_source=bikecheck&utm_medium=referral"
+  }
+ },
  "selling-in-spring": {
   "focus": [
    49,
@@ -132,6 +156,31 @@
    "author": "Sebastian Pociecha",
    "license": "Unsplash License",
    "url": "https://unsplash.com/photos/man-riding-bicycle-on-road-during-daytime-R4lUCF2EBW0?utm_source=bikecheck&utm_medium=referral"
+  }
+ },
+ "smart-trainer": {
+  "focus": [
+   35,
+   53
+  ],
+  "source": "unsplash:kfbAgFAtWTI",
+  "credit": {
+   "author": "Aditya Wardhana",
+   "license": "Unsplash License",
+   "url": "https://unsplash.com/photos/man-in-black-t-shirt-riding-on-orange-and-black-bicycle-kfbAgFAtWTI?utm_source=bikecheck&utm_medium=referral"
+  }
+ },
+ "specialized-tarmac": {
+  "focus": [
+   50,
+   56
+  ],
+  "source": "tarmac-sl9",
+  "brand": "Specialized",
+  "credit": {
+   "author": "Urban Vintage",
+   "license": "Unsplash License",
+   "url": "https://unsplash.com/photos/person-cycling-on-road-distance-with-mountain-during-daytime-VfUN94cUy4o?utm_source=bikecheck&utm_medium=referral"
   }
  },
  "spotting-a-stolen-bike": {

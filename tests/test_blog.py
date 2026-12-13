@@ -14,6 +14,21 @@ def client(tmp_path_factory):
     return app.test_client()
 
 
+@pytest.fixture
+def all_out(monkeypatch):
+    """Articles written ahead stay hidden until their date; check them as if they were all out."""
+    last = max(v["date"] for versions in blog.load().values() for v in versions.values())
+
+    class Later(date):
+        @classmethod
+        def today(cls):
+            return last
+
+    import webapp.app
+    monkeypatch.setattr(webapp.app, "date", Later)
+    monkeypatch.setattr(blog, "date", Later)
+
+
 def test_every_article_is_in_both_languages_with_a_known_category():
     posts = blog.load()
     assert len(posts) >= 12
@@ -84,7 +99,7 @@ def test_the_menu_links_the_blog(client):
     assert 'href="/blog"' in page
 
 
-def test_every_link_in_an_article_works(client):
+def test_every_link_in_an_article_works(client, all_out):
     for slug, versions in blog.load().items():
         for v in versions.values():
             for url in re.findall(r"\]\((/[^)\s]*)\)", v["body"]):
@@ -92,7 +107,7 @@ def test_every_link_in_an_article_works(client):
                 assert client.get(path).status_code == 200, (slug, v["lang"], url)
 
 
-def test_every_article_has_a_hero_a_number_and_its_charts(client):
+def test_every_article_has_a_hero_a_number_and_its_charts(client, all_out):
     for slug, versions in blog.load().items():
         for v in versions.values():
             assert v["hero"] and v.get("stat") and v.get("stat_label"), (slug, v["lang"])
